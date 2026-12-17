@@ -64,6 +64,14 @@ const authLimiter = rateLimit({
 
 app.use("/api", apiLimiter);
 
+// Root route add kiya gaya hai taaki Render URL kholne par 404 na aaye
+app.get("/", (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Backend API is running successfully!",
+  });
+});
+
 app.get("/api/health", (_req, res) => {
   res.status(200).json({
     success: true,

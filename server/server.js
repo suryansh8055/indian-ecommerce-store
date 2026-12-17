@@ -20,10 +20,15 @@ app.use(
   })
 );
 
-const allowedOrigins = (process.env.CLIENT_URL || "")
+const envOrigins = (process.env.CLIENT_URL || "")
   .split(",")
   .map((origin) => origin.trim().replace(/\/$/, ""))
   .filter(Boolean);
+
+const allowedOrigins = [
+  "https://client-pi-ten-53.vercel.app",
+  ...envOrigins,
+];
 
 if (process.env.NODE_ENV === "production" && allowedOrigins.length === 0) {
   console.warn("WARNING: CLIENT_URL is not configured in production environment");
@@ -41,7 +46,6 @@ const corsOptions = {
       normalizedOrigin.startsWith("http://127.0.0.1:");
 
     if (
-      allowedOrigins.length === 0 ||
       allowedOrigins.includes(normalizedOrigin) ||
       isVercelOrigin ||
       isLocalhost

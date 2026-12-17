@@ -3,7 +3,7 @@ import axios from "axios";
 export const TOKEN_STORAGE_KEY = "bharatbazaar_token";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "https://indian-ecommerce-store.onrender.com/api](https://indian-ecommerce-store.onrender.com/api",
+  baseURL: import.meta.env.VITE_API_URL || "[https://indian-ecommerce-store.onrender.com](https://indian-ecommerce-store.onrender.com",
   timeout: 15000,
 });
 
